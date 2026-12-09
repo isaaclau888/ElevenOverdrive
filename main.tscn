@@ -1,0 +1,641 @@
+[gd_scene format=3 uid="uid://be67apjgw7p7u"]
+
+[ext_resource type="Script" uid="uid://dlkieqx85f1v3" path="res://scripts/main.gd" id="1_ig7tw"]
+[ext_resource type="Shader" uid="uid://bjvp5g1xus15l" path="res://shaders/background.gdshader" id="2_1bvp3"]
+[ext_resource type="Theme" uid="uid://6qp5li6ejimt" path="res://themes/slot_theme.tres" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://c466msyi5gv41" path="res://scripts/reel_symbol.gd" id="4_7mycd"]
+[ext_resource type="AudioStream" uid="uid://bv47njnmgepr5" path="res://audio/tick.wav" id="5_kek77"]
+[ext_resource type="AudioStream" uid="uid://vd6l44vemhgk" path="res://audio/snap.wav" id="6_4c57u"]
+[ext_resource type="AudioStream" uid="uid://cdeeqh2o7x0ev" path="res://audio/thud.wav" id="7_efxa6"]
+[ext_resource type="AudioStream" uid="uid://b1hx6egjbud5u" path="res://audio/win.wav" id="8_dg77c"]
+[ext_resource type="Shader" uid="uid://ctkd0sl3hqpcq" path="res://shaders/crt.gdshader" id="9_ycdy4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_of06x"]
+shader = ExtResource("2_1bvp3")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iy36q"]
+bg_color = Color(0.12156863, 0.4392157, 0.9411765, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8h7gc"]
+bg_color = Color(0.12156863, 0.4392157, 0.9411765, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_of06x"]
+bg_color = Color(0.12156863, 0.4392157, 0.9411765, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y5lbg"]
+bg_color = Color(0.92156863, 0.21960784, 0.23921569, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8b7st"]
+bg_color = Color(0.21960784, 0.2509804, 0.34117648, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(8, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eqthh"]
+bg_color = Color(0.12156863, 0.12941177, 0.1882353, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.85882354, 0.8784314, 0.9411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jmb3v"]
+bg_color = Color(0.7490196, 0.78039217, 0.8509804, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_guxik"]
+bg_color = Color(0.8392157, 0.14117648, 0.18039216, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjvqx"]
+bg_color = Color(0.32156864, 0.05882353, 0.12156863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.81960785, 0.23921569, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ub4p"]
+bg_color = Color(0.07058824, 0.078431375, 0.12156863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.81960785, 0.23921569, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b43lt"]
+bg_color = Color(0.18039216, 0.2, 0.2784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.81960785, 0.23921569, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pmkc2"]
+bg_color = Color(0.050980393, 0.050980393, 0.078431375, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4yjs"]
+bg_color = Color(0.92156863, 0.21960784, 0.23921569, 0.4509804)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ofpyo"]
+bg_color = Color(0.7607843, 0.8, 0.8784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ofjt4"]
+bg_color = Color(0.12156863, 0.4392157, 0.9411765, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrfye"]
+bg_color = Color(0.050980393, 0.05882353, 0.09019608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85882354, 0.8784314, 0.9411765, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00nup"]
+bg_color = Color(0.32156864, 0.05882353, 0.12156863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.81960785, 0.23921569, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yd2th"]
+bg_color = Color(0.32156864, 0.05882353, 0.12156863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.81960785, 0.23921569, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nm70v"]
+bg_color = Color(0.32156864, 0.05882353, 0.12156863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.81960785, 0.23921569, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_my4l1"]
+bg_color = Color(0.8392157, 0.14117648, 0.18039216, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 17
+corner_radius_top_right = 17
+corner_radius_bottom_right = 17
+corner_radius_bottom_left = 17
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f276n"]
+bg_color = Color(0.8392157, 0.85882354, 0.92156863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iy36q"]
+shader = ExtResource("9_ycdy4")
+
+[node name="Main" type="Node2D" unique_id=568065939]
+script = ExtResource("1_ig7tw")
+
+[node name="BackgroundRect" type="ColorRect" parent="." unique_id=651594639]
+z_index = -20
+material = SubResource("ShaderMaterial_of06x")
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="TopMenuButton" type="Button" parent="." unique_id=853660516]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 124.0
+offset_bottom = 58.0
+theme = ExtResource("3_lquwl")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_iy36q")
+text = "MENU"
+
+[node name="MuteButton" type="Button" parent="." unique_id=97427883]
+offset_left = 988.0
+offset_top = 24.0
+offset_right = 1128.0
+offset_bottom = 58.0
+theme = ExtResource("3_lquwl")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_8h7gc")
+text = "SOUND: ON"
+
+[node name="TopBadges" type="HBoxContainer" parent="." unique_id=1732107891]
+offset_left = 410.0
+offset_top = 40.0
+offset_right = 742.0
+offset_bottom = 74.0
+theme = ExtResource("3_lquwl")
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ScoreBadge" type="PanelContainer" parent="TopBadges" unique_id=735160392]
+custom_minimum_size = Vector2(158, 34)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_of06x")
+
+[node name="ScoreLabel" type="Label" parent="TopBadges/ScoreBadge" unique_id=1588860684]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "SCORE 0"
+horizontal_alignment = 1
+
+[node name="PullsBadge" type="PanelContainer" parent="TopBadges" unique_id=643068430]
+custom_minimum_size = Vector2(158, 34)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y5lbg")
+
+[node name="PullsLabel" type="Label" parent="TopBadges/PullsBadge" unique_id=1917111669]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "PULLS 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CabinetOuter" type="Panel" parent="." unique_id=215148901]
+offset_left = 396.0
+offset_top = 102.0
+offset_right = 756.0
+offset_bottom = 562.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8b7st")
+
+[node name="SideDepth" type="Polygon2D" parent="CabinetOuter" unique_id=1204959902]
+position = Vector2(360, 0)
+color = Color(0.07058824, 0.078431375, 0.12156863, 1)
+polygon = PackedVector2Array(0, 0, 24, 14, 24, 468, 0, 460)
+
+[node name="Cabinet" type="Panel" parent="." unique_id=1901422168]
+offset_left = 406.0
+offset_top = 112.0
+offset_right = 746.0
+offset_bottom = 552.0
+theme = ExtResource("3_lquwl")
+theme_override_styles/panel = SubResource("StyleBoxFlat_eqthh")
+
+[node name="DomeBase" type="Panel" parent="Cabinet" unique_id=191224260]
+layout_mode = 0
+offset_left = 150.0
+offset_top = -18.0
+offset_right = 190.0
+offset_bottom = -10.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jmb3v")
+
+[node name="DomeLight" type="Panel" parent="Cabinet" unique_id=130910501]
+layout_mode = 0
+offset_left = 153.0
+offset_top = -47.0
+offset_right = 187.0
+offset_bottom = -13.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_guxik")
+
+[node name="Shine" type="ColorRect" parent="Cabinet/DomeLight" unique_id=1358031233]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(1, 0.8509804, 0.8509804, 1)
+
+[node name="Marquee" type="Panel" parent="Cabinet" unique_id=566681832]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 12.0
+offset_right = 322.0
+offset_bottom = 56.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rjvqx")
+
+[node name="Title" type="Label" parent="Cabinet/Marquee" unique_id=1877372462]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9411765, 0.54901963, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 18
+text = "ELEVEN OVERDRIVE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReelsFrame" type="Panel" parent="Cabinet" unique_id=1958686087]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 86.0
+offset_right = 304.0
+offset_bottom = 214.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3ub4p")
+
+[node name="ReelsBox" type="HBoxContainer" parent="Cabinet/ReelsFrame" unique_id=1306098115]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Reel1" type="Control" parent="Cabinet/ReelsFrame/ReelsBox" unique_id=1696215769]
+custom_minimum_size = Vector2(78, 112)
+layout_mode = 2
+script = ExtResource("4_7mycd")
+
+[node name="Reel2" type="Control" parent="Cabinet/ReelsFrame/ReelsBox" unique_id=913033359]
+custom_minimum_size = Vector2(78, 112)
+layout_mode = 2
+script = ExtResource("4_7mycd")
+reel_index = 1
+
+[node name="Reel3" type="Control" parent="Cabinet/ReelsFrame/ReelsBox" unique_id=1970270745]
+custom_minimum_size = Vector2(78, 112)
+layout_mode = 2
+script = ExtResource("4_7mycd")
+reel_index = 2
+
+[node name="WinLine" type="Line2D" parent="Cabinet/ReelsFrame" unique_id=1564715713]
+visible = false
+points = PackedVector2Array(-8, 64, 276, 64)
+width = 4.0
+default_color = Color(1, 0.85882354, 0.23921569, 1)
+
+[node name="HoldRow" type="HBoxContainer" parent="Cabinet" unique_id=994574543]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 234.0
+offset_right = 202.0
+offset_bottom = 254.0
+theme_override_constants/separation = 12
+
+[node name="Hold1" type="Button" parent="Cabinet/HoldRow" unique_id=107104200]
+custom_minimum_size = Vector2(46, 18)
+layout_mode = 2
+toggle_mode = true
+text = "HOLD"
+
+[node name="Hold2" type="Button" parent="Cabinet/HoldRow" unique_id=1883664362]
+custom_minimum_size = Vector2(46, 18)
+layout_mode = 2
+toggle_mode = true
+text = "HOLD"
+
+[node name="Hold3" type="Button" parent="Cabinet/HoldRow" unique_id=22454726]
+custom_minimum_size = Vector2(46, 18)
+layout_mode = 2
+toggle_mode = true
+text = "HOLD"
+
+[node name="CoinSlot" type="Panel" parent="Cabinet" unique_id=2069918583]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 231.0
+offset_right = 314.0
+offset_bottom = 254.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b43lt")
+
+[node name="CoinLabel" type="Label" parent="Cabinet/CoinSlot" unique_id=1709630529]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 13.0
+theme_override_colors/font_color = Color(1, 0.8392157, 0.2784314, 1)
+theme_override_font_sizes/font_size = 6
+text = "COIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SlotSlit" type="ColorRect" parent="Cabinet/CoinSlot" unique_id=1468036024]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 12.0
+offset_right = 25.0
+offset_bottom = 20.0
+color = Color(0, 0, 0, 1)
+
+[node name="PowerBar" type="ProgressBar" parent="Cabinet" unique_id=166528767]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 266.0
+offset_right = 304.0
+offset_bottom = 290.0
+theme_override_styles/background = SubResource("StyleBoxFlat_pmkc2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_h4yjs")
+show_percentage = false
+
+[node name="LedLabel" type="Label" parent="Cabinet/PowerBar" unique_id=144453652]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.36078432, 0.23921569, 1)
+theme_override_font_sizes/font_size = 10
+text = "READY TO SPIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChromeLip" type="Panel" parent="Cabinet" unique_id=888370537]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 298.0
+offset_right = 344.0
+offset_bottom = 308.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ofpyo")
+
+[node name="StatusLabel" type="Label" parent="Cabinet" unique_id=1362809412]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 324.0
+offset_right = 316.0
+offset_bottom = 358.0
+theme_override_colors/font_color = Color(1, 0.8784314, 0.34901962, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 12
+text = "HOLD G"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="Cabinet" unique_id=1723019211]
+visible = false
+layout_mode = 0
+offset_left = 96.0
+offset_top = 366.0
+offset_right = 244.0
+offset_bottom = 398.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_ofjt4")
+text = "MAIN MENU"
+
+[node name="PayoutTray" type="Panel" parent="Cabinet" unique_id=943686509]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 410.0
+offset_right = 252.0
+offset_bottom = 432.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xrfye")
+
+[node name="Coin1" type="Panel" parent="Cabinet/PayoutTray" unique_id=827520389]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 8.0
+offset_right = 34.0
+offset_bottom = 20.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_00nup")
+
+[node name="Coin2" type="Panel" parent="Cabinet/PayoutTray" unique_id=685485521]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 9.0
+offset_right = 50.0
+offset_bottom = 21.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yd2th")
+
+[node name="Coin3" type="Panel" parent="Cabinet/PayoutTray" unique_id=1776639512]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 8.0
+offset_right = 138.0
+offset_bottom = 20.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_nm70v")
+
+[node name="MarqueeBulbs" type="Control" parent="Cabinet" unique_id=823399887]
+anchors_preset = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 348.0
+offset_bottom = 448.0
+mouse_filter = 2
+
+[node name="LeverPivot" type="Node2D" parent="." unique_id=1498201411]
+position = Vector2(768, 336)
+
+[node name="ShaftShadow" type="ColorRect" parent="LeverPivot" unique_id=336854368]
+offset_left = -1.0
+offset_top = -118.0
+offset_right = 9.0
+offset_bottom = 4.0
+color = Color(0, 0, 0, 1)
+
+[node name="Shaft" type="ColorRect" parent="LeverPivot" unique_id=1082668346]
+offset_left = -5.0
+offset_top = -118.0
+offset_right = 5.0
+color = Color(0.7607843, 0.8, 0.8784314, 1)
+
+[node name="Knob" type="Panel" parent="LeverPivot" unique_id=481910502]
+offset_left = -16.0
+offset_top = -134.0
+offset_right = 16.0
+offset_bottom = -102.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_my4l1")
+
+[node name="KnobShine" type="ColorRect" parent="LeverPivot/Knob" unique_id=1117493065]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 11.0
+offset_bottom = 11.0
+color = Color(1, 0.81960785, 0.81960785, 1)
+
+[node name="Hub" type="Panel" parent="LeverPivot" unique_id=1954963098]
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_f276n")
+
+[node name="WinParticles" type="CPUParticles2D" parent="." unique_id=2108358152]
+z_index = 25
+position = Vector2(576, 516)
+emitting = false
+amount = 42
+lifetime = 0.85
+one_shot = true
+explosiveness = 0.88
+direction = Vector2(0, -1)
+spread = 85.0
+gravity = Vector2(0, 520)
+initial_velocity_min = 170.0
+initial_velocity_max = 330.0
+scale_amount_min = 4.0
+scale_amount_max = 7.5
+color = Color(1, 0.8392157, 0.2509804, 1)
+
+[node name="PopupLayer" type="Node2D" parent="." unique_id=948119432]
+z_index = 20
+
+[node name="SpinTimer" type="Timer" parent="." unique_id=1094812141]
+wait_time = 0.065
+
+[node name="StopTimer" type="Timer" parent="." unique_id=1462875434]
+wait_time = 0.3
+one_shot = true
+
+[node name="TickSfx" type="AudioStreamPlayer" parent="." unique_id=1216459271]
+stream = ExtResource("5_kek77")
+
+[node name="SnapSfx" type="AudioStreamPlayer" parent="." unique_id=1791747814]
+stream = ExtResource("6_4c57u")
+
+[node name="ThudSfx" type="AudioStreamPlayer" parent="." unique_id=2083055158]
+stream = ExtResource("7_efxa6")
+
+[node name="WinSfx" type="AudioStreamPlayer" parent="." unique_id=2055120789]
+stream = ExtResource("8_dg77c")
+
+[node name="CRTLayer" type="CanvasLayer" parent="." unique_id=1901087796]
+layer = 10
+
+[node name="CRTRect" type="ColorRect" parent="CRTLayer" unique_id=541866879]
+material = SubResource("ShaderMaterial_iy36q")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

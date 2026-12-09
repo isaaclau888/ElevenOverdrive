@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://bi4d16qentsnu"]
+
+[ext_resource type="Theme" uid="uid://6qp5li6ejimt" path="res://themes/slot_theme.tres" id="1_ak2if"]
+[ext_resource type="Script" uid="uid://bxrfuagy0k0fx" path="res://scripts/title_screen.gd" id="1_v6p8y"]
+[ext_resource type="Shader" uid="uid://bjvp5g1xus15l" path="res://shaders/background.gdshader" id="3_05l2w"]
+[ext_resource type="Shader" uid="uid://ctkd0sl3hqpcq" path="res://shaders/crt.gdshader" id="4_hafda"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iy36q"]
+shader = ExtResource("3_05l2w")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8h7gc"]
+content_margin_top = 4.0
+bg_color = Color(0.12156863, 0.4392157, 0.9411765, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aicyq"]
+content_margin_top = 7.0
+bg_color = Color(0.09019608, 0.34117648, 0.78039217, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y5lbg"]
+content_margin_top = 4.0
+bg_color = Color(0.21960784, 0.5411765, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8b7st"]
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.32156864, 0.05882353, 0.12156863, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.81960785, 0.23921569, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eqthh"]
+content_margin_top = 4.0
+bg_color = Color(0.12156863, 0.4392157, 0.9411765, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jmb3v"]
+content_margin_top = 7.0
+bg_color = Color(0.09019608, 0.34117648, 0.78039217, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_guxik"]
+content_margin_top = 4.0
+bg_color = Color(0.21960784, 0.5411765, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8h7gc"]
+shader = ExtResource("4_hafda")
+
+[node name="TitleScreen" type="Control" unique_id=1311397699]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ak2if")
+script = ExtResource("1_v6p8y")
+
+[node name="BackgroundRect" type="ColorRect" parent="." unique_id=1864182385]
+material = SubResource("ShaderMaterial_iy36q")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MuteButton" type="Button" parent="." unique_id=759327177]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -164.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 58.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_8h7gc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_aicyq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y5lbg")
+text = "SOUND: ON"
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2102670938]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=102136982]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="MarqueeHolder" type="Control" parent="CenterContainer/VBoxContainer" unique_id=162764948]
+custom_minimum_size = Vector2(420, 78)
+layout_mode = 2
+
+[node name="MarqueePanel" type="PanelContainer" parent="CenterContainer/VBoxContainer/MarqueeHolder" unique_id=1816215529]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8b7st")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/MarqueeHolder/MarqueePanel" unique_id=254952088]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9411765, 0.54901963, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 24
+text = "ELEVEN OVERDRIVE"
+horizontal_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1607777317]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8392157, 0.2784314, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 14
+text = "BEST SCORE: 0"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=304658656]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_eqthh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jmb3v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_guxik")
+text = "PLAY"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1819593525]
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 12
+text = "QUIT"
+
+[node name="CRTLayer" type="CanvasLayer" parent="." unique_id=243375084]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="CRTLayer" unique_id=1024154593]
+material = SubResource("ShaderMaterial_8h7gc")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
