@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://6qp5li6ejimt"]
 
+[ext_resource type="FontFile" uid="uid://dy07tpgutqat0" path="res://fonts/Bungee-Regular.ttf" id="1_bungee"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
@@ -35,17 +37,13 @@ border_color = Color(0, 0, 0, 1)
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2, 2)
 
-[sub_resource type="SystemFont" id="SystemFont_pixel"]
-font_names = PackedStringArray("Consolas", "Cascadia Mono", "Courier New")
-font_weight = 900
-
 [resource]
-default_font = SubResource("SystemFont_pixel")
-default_font_size = 12
+default_font = ExtResource("1_bungee")
+default_font_size = 14
 Button/colors/font_color = Color(1, 1, 1, 1)
 Button/colors/font_hover_color = Color(1, 1, 1, 1)
 Button/colors/font_pressed_color = Color(1, 1, 1, 1)
-Button/font_sizes/font_size = 8
+Button/font_sizes/font_size = 10
 Button/styles/focus = SubResource("StyleBoxEmpty_focus")
 Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
 Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")

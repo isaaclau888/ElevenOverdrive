@@ -73,9 +73,6 @@ func _ready() -> void:
 	power_bar.max_value = max_power
 	power_bar.value = 0.0
 
-	if ResourceLoader.exists("res://fonts/PressStart2P-Regular.ttf") and cabinet.theme != null:
-		cabinet.theme.default_font = load("res://fonts/PressStart2P-Regular.ttf") as Font
-
 	spin_timer.timeout.connect(_on_spin_tick)
 	stop_timer.timeout.connect(_on_reel_stop)
 	marquee_bulbs.draw.connect(_draw_bulbs)
@@ -120,7 +117,7 @@ func _handle_pull_input(delta: float) -> void:
 			var step := int((power / max_power) / 0.12)
 			if step > last_tick_step:
 				last_tick_step = step
-				tick_sfx.pitch_scale = lerpf(0.9, 1.45, power / max_power)
+				tick_sfx.pitch_scale = lerpf(0.9, 1.45, power / max_power) + randf_range(-0.04, 0.04)
 				tick_sfx.play()
 		elif charging:
 			charging = false
@@ -138,7 +135,7 @@ func _update_lever(delta: float) -> void:
 	lever_knob.offset_bottom = -arm_len + 16.0
 
 func _update_cabinet_motion(delta: float) -> void:
-	cabinet.position = cabinet_base_pos + Vector2(0.0, sin(time_acc * 2.0) * 2.5)
+	cabinet.position = cabinet_base_pos
 	if shake_amount > 0.05:
 		position = base_pos + Vector2(randf_range(-shake_amount, shake_amount), randf_range(-shake_amount, shake_amount))
 		shake_amount = lerpf(shake_amount, 0.0, 14.0 * delta)
@@ -235,7 +232,7 @@ func _on_reel_stop() -> void:
 	var reel: ReelScript = _reels()[idx]
 	reel.set_spinning(false)
 	reel.trigger_bounce()
-	thud_sfx.pitch_scale = 0.95 + float(idx) * 0.06
+	thud_sfx.pitch_scale = (0.95 + float(idx) * 0.06) + randf_range(-0.05, 0.05)
 	thud_sfx.play()
 	shake_amount = 2.5
 	if locked.find(false) != -1:

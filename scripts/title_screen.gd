@@ -6,11 +6,7 @@ extends Control
 @onready var quit_button: Button = $CenterContainer/VBoxContainer/QuitButton
 @onready var mute_button: Button = $MuteButton
 
-var base_y := 0.0
-var time_acc := 0.0
-
 func _ready() -> void:
-	base_y = marquee_panel.position.y
 	var best := int(Engine.get_meta("high_score", 0))
 	high_score_label.text = "BEST SCORE: %d" % best
 	quit_button.visible = not OS.has_feature("web")
@@ -22,10 +18,6 @@ func _ready() -> void:
 	if mm != null:
 		mm.connect("mute_changed", _update_mute_button)
 		_update_mute_button(bool(mm.call("is_muted")))
-		
-func _process(delta: float) -> void:
-	time_acc += delta
-	marquee_panel.position.y = base_y + sin(time_acc * 2.2) * 5.0
 	
 func _on_play_pressed() -> void:
 	get_tree().change_scene_to_file("res://main.tscn")
